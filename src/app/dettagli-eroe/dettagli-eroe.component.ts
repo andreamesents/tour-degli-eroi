@@ -1,0 +1,22 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { Eroe } from '../eroe';
+import { EroeService } from '../eroe.service';
+import { ActivatedRoute } from '@angular/router';
+@Component({
+  selector: 'app-dettagli-eroe',
+  templateUrl: './dettagli-eroe.component.html',
+  styleUrls: ['./dettagli-eroe.component.css'],
+})
+export class DettagliEroeComponent implements OnInit {
+   eroeDaVisualizzare: Eroe;
+
+  constructor(
+    private servizioEroi: EroeService,
+    private route: ActivatedRoute,
+    ) { }
+
+  ngOnInit(): void {
+    const id = +this.route.snapshot.paramMap.get('id');
+    this.servizioEroi.getEroe(id).subscribe(eroe=> this.eroeDaVisualizzare = eroe);
+  }
+}
